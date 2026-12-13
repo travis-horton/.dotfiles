@@ -11,6 +11,11 @@ This is the whole history of Travis's settings files, newest first, written for 
 
 *Written from the git history on 26.0919 and checked against the actual changes of each day. From then on, each pull request carries its own entry, and it is added here automatically when the pull request merges.*
 
+## December 2026
+
+**.dotfiles #7: the prompt names the user and the computer** · [PR #7](https://github.com/travis-horton/.dotfiles/pull/7) · merged 26.1213.1449 · v8.9.4
+- Changed: the zsh prompt reads `user@computer folder;` (for example `travis@kasi ~;`) instead of just `folder;`, so a window on the Raspberry Pi can't be mistaken for one on the Mac.
+
 ## October 2026
 
 **.dotfiles #6: the change log keeper, refreshed (current checkout step)** · [PR #6](https://github.com/travis-horton/.dotfiles/pull/6) · merged 26.1017.1357 · v8.9.3
