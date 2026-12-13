@@ -32,7 +32,7 @@ setopt SHARE_HISTORY                  # Shares history between zsh sessions
 
 SAVEHIST=2000                         # Sets history size
 
-PS1="%~; "
+PS1="%n@%m %~; "   # user@host, then the folder (26.1213: tells the Mac and kasi apart)
 
 # show autocomplete options
 source ~/.config/zsh-autocomplete/zsh-autocomplete.plugin.zsh
