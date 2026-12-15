@@ -13,6 +13,17 @@ This is the whole history of Travis's settings files, newest first, written for 
 
 ## December 2026
 
+**.dotfiles #8: a fuller prompt, with a plain one a keystroke away** · [PR #8](https://github.com/travis-horton/.dotfiles/pull/8) · merged 26.1215.1024 · v8.10.0
+- **[Fuller prompt](https://github.com/travis-horton/.dotfiles/commit/add68cf)** · merged 26.1215.1024
+  New: the prompt reads `[26.1214.1425.20] user@computer wifi-name folder (branch*);` on its own line with a blank line above, and you type on the line below. The Wi-Fi name is black on yellow and is re-checked every time, so changing networks shows up on the next line; `*` means unsaved changes and `+` means changes staged for a commit.
+  New: typing `pt` switches that one window to the plain `user@computer folder;` prompt, and `pt` again switches back. New windows start with the full prompt (until the next change, below).
+  Try it: open a new Terminal window and type `pt`, then `pt` again.
+- **[Plain prompt by default](https://github.com/travis-horton/.dotfiles/commit/06a9bdc)** · merged 26.1215.1024
+  Changed: new windows now open with the short plain prompt, and `pt` switches that window to the full one (and back). Travis asked for the default "the other way".
+  Try it: open a new Terminal window, then type `pt`.
+- **[Editor plugins updated](https://github.com/travis-horton/.dotfiles/commit/72e11e6)** · merged 26.1215.1024
+  Behind the scenes: records the newer versions of 10 Neovim add-ons that the morning update installed (snippets, autocomplete, language support, the file browser, the color theme and the test runner).
+
 **.dotfiles #7: the prompt names the user and the computer** · [PR #7](https://github.com/travis-horton/.dotfiles/pull/7) · merged 26.1213.1449 · v8.9.4
 - Changed: the zsh prompt reads `user@computer folder;` (for example `travis@kasi ~;`) instead of just `folder;`, so a window on the Raspberry Pi can't be mistaken for one on the Mac.
 
