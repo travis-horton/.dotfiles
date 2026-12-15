@@ -47,9 +47,9 @@ zstyle ':vcs_info:git:*' stagedstr '+'
 zstyle ':vcs_info:git:*' formats ' (%b%u%c)'
 zstyle ':vcs_info:git:*' actionformats ' (%b|%a%u%c)'   # e.g. (main|rebase*) mid-rebase
 
-# `pt` flips this shell between the full prompt and the plain one ("travishorton@th-mbp ~; ").
-# Per shell: every new tab starts full.
-_prompt_plain=0
+# `pt` flips this shell between the plain prompt ("travishorton@th-mbp ~; ") and the full one.
+# Per shell: every new tab starts PLAIN (default flipped 26.1215).
+_prompt_plain=1
 pt() { (( _prompt_plain ^= 1 )) }
 
 _build_prompt() {
