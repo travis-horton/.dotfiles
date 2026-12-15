@@ -32,7 +32,40 @@ setopt SHARE_HISTORY                  # Shares history between zsh sessions
 
 SAVEHIST=2000                         # Sets history size
 
-PS1="%n@%m %~; "   # user@host, then the folder (26.1213: tells the Mac and kasi apart)
+# The prompt, rebuilt before every line (26.1213–1214):
+#   [26.1214.1421.05] travishorton@th-mbp eduroam ~/code/praxis (main*+);
+# · [YY.MMDD.HHMM.SS] = when this prompt was drawn (i.e. when the last command finished)
+# · user@host tells the Mac and kasi apart
+# · Wi-Fi name (Mac only), black on yellow. Needs a one-time `sudo ipconfig setverbose 1`
+#   (macOS hides the name otherwise; an update may undo it → shows <redacted>)
+# · git branch inside a repo; * = unstaged changes, + = staged changes
+autoload -Uz add-zsh-hook vcs_info
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' unstagedstr '*'
+zstyle ':vcs_info:git:*' stagedstr '+'
+zstyle ':vcs_info:git:*' formats ' (%b%u%c)'
+zstyle ':vcs_info:git:*' actionformats ' (%b|%a%u%c)'   # e.g. (main|rebase*) mid-rebase
+
+# `pt` flips this shell between the plain prompt ("travishorton@th-mbp ~; ") and the full one.
+# Per shell: every new tab starts PLAIN (default flipped 26.1215).
+_prompt_plain=1
+pt() { (( _prompt_plain ^= 1 )) }
+
+_build_prompt() {
+  if (( _prompt_plain )); then PS1="%n@%m %~; "; return; fi
+  vcs_info
+  local ssid=""
+  if [[ $OSTYPE == darwin* ]]; then
+    ssid=${$(ipconfig getsummary en0 2>/dev/null | awk -F ' SSID : ' '/ SSID : /{print $2; exit}')}
+    ssid=${ssid//\%/%%}   # a literal % in a network name would break the prompt
+    [[ -n $ssid ]] && ssid=" %K{yellow}%F{black}$ssid%f%k"
+  fi
+  local git=${vcs_info_msg_0_//\%/%%}   # same guard for branch names
+  # blank line above, info line, then you type on a fresh line below it
+  PS1=$'\n'"[%D{%y.%m%d.%H%M.%S}] %n@%m$ssid %~$git;"$'\n'
+}
+add-zsh-hook precmd _build_prompt
 
 # show autocomplete options
 source ~/.config/zsh-autocomplete/zsh-autocomplete.plugin.zsh
