@@ -13,6 +13,9 @@ This is the whole history of Travis's settings files, newest first, written for 
 
 ## December 2026
 
+**.dotfiles #9: Editor plugin versions refreshed** · [PR #9](https://github.com/travis-horton/.dotfiles/pull/9) · merged 26.1220.1112 · v8.10.1
+- **Changed:** the saved plugin versions now point at newer releases of two plugins, nvim-lspconfig and vim-test, so a fresh install gets the same versions as this computer.
+
 **.dotfiles #8: a fuller prompt, with a plain one a keystroke away** · [PR #8](https://github.com/travis-horton/.dotfiles/pull/8) · merged 26.1215.1024 · v8.10.0
 - **[Fuller prompt](https://github.com/travis-horton/.dotfiles/commit/add68cf)** · merged 26.1215.1024
   New: the prompt reads `[26.1214.1425.20] user@computer wifi-name folder (branch*);` on its own line with a blank line above, and you type on the line below. The Wi-Fi name is black on yellow and is re-checked every time, so changing networks shows up on the next line; `*` means unsaved changes and `+` means changes staged for a commit.
