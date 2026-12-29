@@ -54,13 +54,21 @@ return {
       },
     })
 
+    -- 4. zls: Homebrew's build, not mason's. zls must match the zig version, and
+    --    Homebrew updates the two together. The full path matters: mason puts its
+    --    own bin folder first on PATH.
+    local brew_zls = "/opt/homebrew/bin/zls"
+    vim.lsp.config("zls", {
+      cmd = { vim.fn.executable(brew_zls) == 1 and brew_zls or "zls" },
+    })
+    vim.lsp.enable("zls")
+
     require("fidget").setup({})
     require("mason").setup()
     require("mason-lspconfig").setup({
       ensure_installed = {
         "lua_ls",
         "rust_analyzer",
-        "zls",
         "ts_ls",
         "eslint",
       },
