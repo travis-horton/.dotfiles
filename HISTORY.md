@@ -13,6 +13,11 @@ This is the whole history of Travis's settings files, newest first, written for 
 
 ## December 2026
 
+**.dotfiles #10: the editor's Zig helper matches the installed Zig** · [PR #10](https://github.com/travis-horton/.dotfiles/pull/10) · merged 26.1228.2020 · v8.10.2
+- **Changed:** Neovim now starts the Homebrew copy of zls, the helper that marks Zig mistakes while you type, instead of the older copy the editor had downloaded for itself. It went from 0.16.0 to 0.17.1, the same version as Zig.
+- **Behind the scenes:** a new Mac needs `brew install zls`; the editor no longer downloads its own.
+- **Try it:** open a `.zig` file, delete a `;`, save, and an `E` appears beside that line.
+
 **.dotfiles #9: Editor plugin versions refreshed** · [PR #9](https://github.com/travis-horton/.dotfiles/pull/9) · merged 26.1220.1112 · v8.10.1
 - **Changed:** the saved plugin versions now point at newer releases of two plugins, nvim-lspconfig and vim-test, so a fresh install gets the same versions as this computer.
 
