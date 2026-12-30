@@ -4,6 +4,8 @@ vim.keymap.set('n', '<leader>e', ':Oil<CR>')
 vim.keymap.set('n', '<leader><CR>', ':w<CR>')
 -- close buffer
 vim.keymap.set('n', '<leader><leader><CR>', ':bd<CR>')
+-- build (:make)
+vim.keymap.set('n', '<leader>m', ':make<CR>')
 -- get out of input mode
 vim.keymap.set('i', 'jk', '<Esc>')
 
