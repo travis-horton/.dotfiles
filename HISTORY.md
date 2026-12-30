@@ -13,6 +13,9 @@ This is the whole history of Travis's settings files, newest first, written for 
 
 ## December 2026
 
+**.dotfiles #11: a shortcut to build from the editor** · [PR #11](https://github.com/travis-horton/.dotfiles/pull/11) · merged 26.1229.2203 · v8.10.3
+- **New:** in Neovim, press the leader key and then `m` to run `:make`, which builds the project and lists any mistakes it finds.
+
 **.dotfiles #10: the editor's Zig helper matches the installed Zig** · [PR #10](https://github.com/travis-horton/.dotfiles/pull/10) · merged 26.1228.2020 · v8.10.2
 - **Changed:** Neovim now starts the Homebrew copy of zls, the helper that marks Zig mistakes while you type, instead of the older copy the editor had downloaded for itself. It went from 0.16.0 to 0.17.1, the same version as Zig.
 - **Behind the scenes:** a new Mac needs `brew install zls`; the editor no longer downloads its own.
