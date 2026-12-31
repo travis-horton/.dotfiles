@@ -60,6 +60,8 @@ return {
     local brew_zls = "/opt/homebrew/bin/zls"
     vim.lsp.config("zls", {
       cmd = { vim.fn.executable(brew_zls) == 1 and brew_zls or "zls" },
+      -- A real `zig build` on every save, so compiler errors show in the buffer.
+      settings = { zls = { enable_build_on_save = true } },
     })
     vim.lsp.enable("zls")
 
