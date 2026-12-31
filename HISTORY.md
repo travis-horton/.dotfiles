@@ -13,6 +13,9 @@ This is the whole history of Travis's settings files, newest first, written for 
 
 ## December 2026
 
+**.dotfiles #12: the editor shows real Zig errors when you save** · [PR #12](https://github.com/travis-horton/.dotfiles/pull/12) · merged 26.1230.1816 · v8.10.4
+- **New:** saving a Zig file in Neovim runs a real build, and the compiler's errors appear on the lines they belong to.
+
 **.dotfiles #11: a shortcut to build from the editor** · [PR #11](https://github.com/travis-horton/.dotfiles/pull/11) · merged 26.1229.2203 · v8.10.3
 - **New:** in Neovim, press the leader key and then `m` to run `:make`, which builds the project and lists any mistakes it finds.
 
